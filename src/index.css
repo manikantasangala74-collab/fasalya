@@ -1,0 +1,326 @@
+:root {
+  color-scheme: light;
+  /* FASALYA Quick-Commerce Green & White Brand Palette */
+  --color-green-deep: #0f4c29;
+  --color-green-forest: #135d33;
+  --color-green-natural: #198749;
+  --color-green-fresh: #24a159;
+  --color-green-soft: #e6f4ec;
+  --color-green-tint: #f2f9f4;
+
+  --color-bg-primary: #f6f8f6;
+  --color-bg-beige: #eef3ef;
+  --color-bg-beige-deep: #e2ebe4;
+  --color-surface: #ffffff;
+
+  --color-earth-terracotta: #c86428;
+  --color-earth-wheat: #d49635;
+  --color-earth-soft: #fdf3ea;
+
+  --color-text-primary: #141f18;
+  --color-text-secondary: #48584e;
+  --color-text-muted: #6e7f74;
+  --color-border: #e4ebe6;
+  --color-border-strong: #cdd9d0;
+
+  --color-status-in: #147a40;
+  --color-status-in-bg: #e4f5eb;
+  --color-status-low: #a45a0f;
+  --color-status-low-bg: #fef2df;
+  --color-status-out: #99342b;
+  --color-status-out-bg: #fbeae8;
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout */
+  --container-max: 1220px;
+  --header-sticky-offset: 130px;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 3px rgba(15, 76, 41, 0.05);
+  --shadow-sm: 0 4px 14px rgba(15, 76, 41, 0.07);
+  --shadow-md: 0 10px 26px rgba(15, 76, 41, 0.1);
+  --shadow-lg: 0 18px 42px rgba(15, 76, 41, 0.16);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms var(--ease-out);
+  --transition-base: 240ms var(--ease-out);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-sticky-offset);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-green-natural);
+  outline-offset: 2px;
+}
+
+.container {
+  width: min(100% - 32px, var(--container-max));
+  margin-inline: auto;
+}
+
+.section-block {
+  padding-block: 24px;
+}
+
+.section-heading-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-kicker {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-green-natural);
+}
+
+.section-title-sm {
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  margin-top: 2px;
+}
+
+.section-sub {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+/* Shared Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  padding: 11px 18px;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+  white-space: nowrap;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--color-green-natural);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(25, 135, 73, 0.22);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-green-forest);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-green-deep);
+  border: 1.5px solid var(--color-border-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--color-green-natural);
+  background-color: var(--color-green-tint);
+}
+
+.btn-accent {
+  background-color: var(--color-earth-terracotta);
+  color: #ffffff;
+}
+
+.btn-accent:hover:not(:disabled) {
+  background-color: #ab5320;
+}
+
+.form-error-msg {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-status-out);
+  background-color: var(--color-status-out-bg);
+  padding: 8px 11px;
+  border-radius: 8px;
+}
+
+.form-success-msg {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-green-deep);
+  background-color: var(--color-green-tint);
+  border: 1px solid rgba(25, 135, 73, 0.25);
+  padding: 8px 11px;
+  border-radius: 8px;
+}
+
+.farmer-onboarding-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Shared Overlay, Drawer & Modal Primitives (loaded eagerly for NotificationCentre + lazy modals) */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(18, 36, 24, 0.48);
+  backdrop-filter: blur(3px);
+  display: flex;
+  justify-content: flex-end;
+  animation: fadeIn 180ms ease-out;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background-color: rgba(18, 36, 24, 0.54);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 180ms ease-out;
+}
+
+.drawer-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-secondary);
+}
+
+.drawer-close-btn:hover {
+  background-color: var(--color-bg-beige);
+  color: var(--color-green-deep);
+}
+
+.drawer-close-btn__icon {
+  width: 20px;
+  height: 20px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    transform: translateX(24px);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: min(100% - 48px, var(--container-max));
+  }
+
+  .section-block {
+    padding-block: 34px;
+  }
+}

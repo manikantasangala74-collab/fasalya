@@ -1,0 +1,143 @@
+.qcom-market__count {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.qcom-market__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.qcom-tabs {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+
+.qcom-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.qcom-tab {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.qcom-tab:hover {
+  border-color: var(--color-green-natural);
+  color: var(--color-green-deep);
+}
+
+.qcom-tab.qcom-tab--active,
+.qcom-tab.qcom-tab--active:hover,
+.qcom-tab.qcom-tab--active:focus-visible {
+  background-color: var(--color-green-deep);
+  border-color: var(--color-green-deep);
+  color: #ffffff;
+}
+
+.qcom-market__right-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qcom-stock-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.qcom-stock-toggle input {
+  accent-color: var(--color-green-natural);
+  width: 14px;
+  height: 14px;
+}
+
+.qcom-sort-select {
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.qcom-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.qcom-empty {
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  padding: 40px 20px;
+  text-align: center;
+  max-width: 460px;
+  margin-inline: auto;
+}
+
+.qcom-empty h3 {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.qcom-empty p {
+  margin-top: 6px;
+  margin-bottom: 18px;
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+}
+
+.qcom-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media (min-width: 680px) {
+  .qcom-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .qcom-product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+}

@@ -1,0 +1,117 @@
+.legal-view {
+  padding-block: 36px 56px;
+}
+
+.legal-card {
+  max-width: 860px;
+  margin-inline: auto;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 26px;
+  box-shadow: var(--shadow-xs);
+}
+
+.legal-draft-banner {
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #78350f;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.legal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.legal-header h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+  color: var(--color-text-primary);
+}
+
+.legal-subtitle {
+  margin: 0 0 20px;
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.legal-section {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.legal-section h2 {
+  margin: 0 0 8px;
+  font-size: 1.04rem;
+  color: var(--color-text-primary);
+}
+
+.legal-section p,
+.legal-section li {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--color-text-secondary);
+}
+
+.legal-section ul {
+  margin: 8px 0 8px 18px;
+  padding: 0;
+}
+
+.legal-owner-note {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: #f8fafc;
+  border-left: 3px solid #d97706;
+  font-size: 0.84rem !important;
+  color: #475569 !important;
+}
+
+.legal-actions {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.not-found-card {
+  max-width: 540px;
+  margin-inline: auto;
+  text-align: center;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 36px 24px;
+  box-shadow: var(--shadow-xs);
+}
+
+.not-found-card h1 {
+  margin: 8px 0;
+  font-size: 1.5rem;
+  color: var(--color-text-primary);
+}
+
+.not-found-card p {
+  margin: 0 0 20px;
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+}
+
+@media (max-width: 640px) {
+  .legal-card {
+    padding: 20px 16px;
+  }
+}

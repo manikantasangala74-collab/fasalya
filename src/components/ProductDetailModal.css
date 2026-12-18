@@ -1,0 +1,213 @@
+.pdetail-modal {
+  position: relative;
+  width: min(100%, 760px);
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  padding: 22px;
+  animation: modalPop 180ms var(--ease-out);
+}
+
+.pdetail-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  background-color: var(--color-surface);
+}
+
+.pdetail-modal__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.pdetail-modal__media {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--color-bg-beige);
+}
+
+.pdetail-modal__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pdetail-modal__eta {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.94);
+  color: var(--color-green-deep);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.pdetail-modal__eta-icon {
+  width: 12px;
+  height: 12px;
+  color: var(--color-green-natural);
+}
+
+.pdetail-modal__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pdetail-badge {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-green-soft);
+  color: var(--color-green-deep);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.pdetail-badge--warm {
+  background-color: var(--color-earth-soft);
+  color: var(--color-earth-terracotta);
+}
+
+.pdetail-modal__title {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  color: var(--color-green-deep);
+}
+
+.pdetail-modal__desc {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+}
+
+.pdetail-farmer-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.pdetail-farmer-box > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--color-text-secondary);
+}
+
+.pdetail-farmer-box__icon {
+  width: 15px;
+  height: 15px;
+  color: var(--color-green-natural);
+  flex-shrink: 0;
+}
+
+.pdetail-pricing-tiers {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tier-card {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  background-color: var(--color-surface);
+}
+
+.tier-card--active {
+  border-color: var(--color-green-natural);
+  background-color: var(--color-green-tint);
+}
+
+.tier-card span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.tier-card strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.98rem;
+  color: var(--color-green-deep);
+}
+
+.pdetail-presets {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.preset-pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.preset-pill--active {
+  border-color: var(--color-green-natural);
+  background-color: var(--color-green-natural);
+  color: #ffffff;
+}
+
+.pdetail-modal__footer {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pdetail-modal__footer .qstepper__val {
+  min-width: 48px;
+}
+
+.pdetail-modal__add-btn {
+  flex: 1;
+}
+
+.pdetail-soldout-note {
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-status-out-bg);
+  color: var(--color-status-out);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+@media (max-width: 680px) {
+  .pdetail-modal {
+    padding: 18px;
+  }
+
+  .pdetail-modal__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}
