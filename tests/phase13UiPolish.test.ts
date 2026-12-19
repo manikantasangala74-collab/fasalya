@@ -107,4 +107,24 @@ describe('Phase 13.2 Final UI Polish', () => {
       )
     }
   })
+
+  it('blocks unauthenticated FarmerDashboardView preview controls and guest checkout textarea outside demo mode', () => {
+    const farmerSrc = readFileSync(
+      resolve(process.cwd(), 'src/components/FarmerDashboardView.tsx'),
+      'utf8',
+    )
+    const cartSrc = readFileSync(
+      resolve(process.cwd(), 'src/components/CartDrawer.tsx'),
+      'utf8',
+    )
+    const appSrc = readFileSync(resolve(process.cwd(), 'src/App.tsx'), 'utf8')
+
+    assert.match(farmerSrc, /allowGuestPreview = false/)
+    assert.match(farmerSrc, /const isGuestPreview = allowGuestPreview && !authUser && !authLoading/)
+    assert.match(appSrc, /products=\{authAccount \? farmerProducts : demoSampleMode \? products : \[\]\}/)
+    assert.match(appSrc, /allowGuestPreview=\{demoSampleMode\}/)
+
+    assert.match(cartSrc, /\) : !requiresAuthForCheckout \? \(/)
+    assert.match(cartSrc, /: requiresAuthForCheckout\s*\?\s*t\.checkoutAuthRequiredBtn/)
+  })
 })

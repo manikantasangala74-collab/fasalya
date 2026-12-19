@@ -1653,8 +1653,12 @@ export function App() {
   ): Promise<boolean> => {
     setProductError(null)
 
-    // Guest preview mode preserves existing local showcase functionality without DB writes
+    // Guest preview mode preserves local showcase functionality only when explicitly enabled
     if (!session?.user) {
+      if (!demoSampleMode) {
+        setProductError(t.farmerSignInPromptDesc)
+        return false
+      }
       const safeStock = Math.max(0, Math.floor(payload.input.stockQty))
       const safePrice = Math.max(1, Number(payload.input.price) || 40)
       const safeMrp = Math.max(safePrice, Number(payload.input.mrp) || safePrice)
@@ -1807,6 +1811,10 @@ export function App() {
     const safeStock = Math.max(0, Math.floor(updates.stockQty))
 
     if (!session?.user) {
+      if (!demoSampleMode) {
+        setProductError(t.farmerSignInPromptDesc)
+        return false
+      }
       const updatedPreview: Product = {
         ...product,
         stockKg: safeStock,
@@ -1889,6 +1897,10 @@ export function App() {
     setProductError(null)
 
     if (!session?.user) {
+      if (!demoSampleMode) {
+        setProductError(t.farmerSignInPromptDesc)
+        return
+      }
       const target = products.find((p) => p.id === productId)
       const displayName = target ? getLocalizedProduct(target, language).name : ''
       setProducts((prev) => prev.filter((p) => p.id !== productId))
@@ -2784,9 +2796,9 @@ export function App() {
 
               {activeView === 'farmer' && (
                 <FarmerDashboardView
-                  products={authAccount ? farmerProducts : products}
+                  products={authAccount ? farmerProducts : demoSampleMode ? products : []}
                   productsLoading={farmerProductsLoading}
-                  orders={orders}
+                  orders={authAccount ? orders : demoSampleMode ? orders : []}
                   incomingOrders={farmerIncomingOrders}
                   incomingOrdersLoading={farmerIncomingLoading}
                   updatingOrderItemId={updatingOrderItemId}
@@ -2799,6 +2811,7 @@ export function App() {
                   farmerSuccess={farmerSuccess}
                   productSubmitting={productSubmitting}
                   productError={productError}
+                  allowGuestPreview={demoSampleMode}
                   language={language}
                   onClearFarmerFeedback={clearFarmerFeedback}
                   onClearProductFeedback={clearProductFeedback}

@@ -55,6 +55,7 @@ interface FarmerDashboardViewProps {
   farmerSuccess?: string | null
   productSubmitting?: boolean
   productError?: string | null
+  allowGuestPreview?: boolean
   language: LanguageCode
   onClearFarmerFeedback?: () => void
   onClearProductFeedback?: () => void
@@ -349,6 +350,7 @@ export function FarmerDashboardView({
   farmerSuccess = null,
   productSubmitting = false,
   productError = null,
+  allowGuestPreview = false,
   language,
   onClearFarmerFeedback,
   onClearProductFeedback,
@@ -396,7 +398,7 @@ export function FarmerDashboardView({
     }
   }, [])
 
-  const isGuestPreview = !authUser && !authLoading
+  const isGuestPreview = allowGuestPreview && !authUser && !authLoading
   const isLiveFarmerMode = Boolean(authUser?.hasFarmerProfile)
   const farmerVerificationStatus: FarmerVerificationStatus | null = authUser?.hasFarmerProfile
     ? (authUser.farmerVerificationStatus ?? 'pending')
@@ -1089,6 +1091,8 @@ export function FarmerDashboardView({
           </div>
         )}
 
+        {!authUser && !authLoading && !isGuestPreview ? null : (
+          <>
         <div className="farmer-kpis">
           <div className="farmer-kpi-card">
             <span>{t.kpiActiveListings}</span>
@@ -1402,6 +1406,8 @@ export function FarmerDashboardView({
               )
             })}
           </div>
+        )}
+          </>
         )}
       </div>
     </section>

@@ -718,7 +718,7 @@ export function CartDrawer({
                     </div>
                   )}
                 </>
-              ) : (
+              ) : !requiresAuthForCheckout ? (
                 <label className="form-field">
                   <span>{t.labelDeliveryAddress}</span>
                   <textarea
@@ -731,7 +731,7 @@ export function CartDrawer({
                     }}
                   />
                 </label>
-              )}
+              ) : null}
 
               <div className="checkout-payment-card" role="radiogroup" aria-label={t.paymentMethodLabel}>
                 <div className="checkout-payment-card__header">
@@ -824,9 +824,11 @@ export function CartDrawer({
                 >
                   {checkoutSubmitting
                     ? t.placingOrderBtn
-                    : authUser
-                      ? `${t.placeCodOrderBtn} • ₹${subtotal}`
-                      : `${t.confirmOrderBtn} • ₹${subtotal}`}
+                    : requiresAuthForCheckout
+                      ? t.checkoutAuthRequiredBtn
+                      : authUser
+                        ? `${t.placeCodOrderBtn} • ₹${subtotal}`
+                        : `${t.confirmOrderBtn} • ₹${subtotal}`}
                 </button>
               </div>
             )}
